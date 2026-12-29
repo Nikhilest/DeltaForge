@@ -1,0 +1,33 @@
+DeltaForge V1 | Observed local runs | 29 December 2026
+Each interval includes all updates and one full snapshot per update.
+See README.md for the method. Results are specific to this synthetic workload.
+
+python -B deltaforge.py bench
+Python 3.14.2 | SQLite 3.50.4 | Windows
+seed=20261229 initial=10000 updates=300 keys=2000 skew=False repeats=3 minimum=100
+orders: 127 inserts, 101 deletes
+products: 38 inserts, 34 deletes
+Verified 903 matching snapshots including preloads.
+DeltaForge: median preload 67.393 ms | updates + snapshots 4.104 ms | 73,096 updates/s
+SQLite: median preload 114.642 ms | updates + snapshots 1491.250 ms | 201 updates/s
+SQLite / DeltaForge median update time: 363.35x
+
+python -B deltaforge.py bench --initial 2000 --updates 100 --keys 400
+Python 3.14.2 | SQLite 3.50.4 | Windows
+seed=20261229 initial=2000 updates=100 keys=400 skew=False repeats=3 minimum=100
+orders: 46 inserts, 35 deletes
+products: 10 inserts, 9 deletes
+Verified 303 matching snapshots including preloads.
+DeltaForge: median preload 6.953 ms | updates + snapshots 0.401 ms | 249,314 updates/s
+SQLite: median preload 18.959 ms | updates + snapshots 81.604 ms | 1,225 updates/s
+SQLite / DeltaForge median update time: 203.45x
+
+python -B deltaforge.py bench --initial 2000 --updates 100 --keys 400 --skew
+Python 3.14.2 | SQLite 3.50.4 | Windows
+seed=20261229 initial=2000 updates=100 keys=400 skew=True repeats=3 minimum=100
+orders: 50 inserts, 33 deletes
+products: 9 inserts, 8 deletes
+Verified 303 matching snapshots including preloads.
+DeltaForge: median preload 11.049 ms | updates + snapshots 0.972 ms | 102,891 updates/s
+SQLite: median preload 67.357 ms | updates + snapshots 4084.723 ms | 24 updates/s
+SQLite / DeltaForge median update time: 4202.82x
