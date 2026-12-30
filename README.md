@@ -1,4 +1,6 @@
-# DeltaForge V1
+# Incremental SQL View Maintenance Engine
+
+*Repository identifier: DeltaForge · Version 1*
 
 DeltaForge maintains a materialized grouped count after each individual insert or delete. The executable supports one parameterized query over two in-memory tables. It uses the Python standard library. SQLite is an independent reference and full recomputation baseline.
 
